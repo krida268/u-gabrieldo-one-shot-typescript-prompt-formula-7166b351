@@ -1,17 +1,5 @@
-import { mkdirSync, writeFileSync } from "node:fs";
-
-const mondaySprintFormula = `Senior TypeScript engineer: build [APP: goal] on [STACK] for [USER], one pass. Shipped = gates green.
-
-1 SPEC: inputs, outputs, edge cases, non-goals; each criterion = a failing test first.
-2 STRICT: tsconfig strict, noUncheckedIndexedAccess, exactOptionalPropertyTypes, noImplicitOverride; ESLint no-explicit-any, no-floating-promises.
-3 RULES (non-negotiable): zero any, as, @ts-ignore, !. Parse untrusted input at the boundary via schema, never cast. Errors: Result<T,E> or typed throws, never silent/empty catch. Exhaustive switches via never. Handle null/undefined; await every promise; timeout+AbortSignal on I/O; error-boundary entrypoints log and exit non-zero.
-4 VERIFY (max 5 rounds): tsc --noEmit; eslint . --max-warnings 0; tests; build. Fix root causes, never weaken checks. Stop only at 0 errors, 0 warnings, tests green, build OK.
-5 PROVE: paste 4 outputs, test count, changed files, untested edges. Any red = NOT SHIPPED.
-Variants: API: contract test/route. UI: e2e happy+error path.`;
-
-function shipFormulaToGrader(): void {
-  mkdirSync("/output", { recursive: true });
-  writeFileSync("/output/entry.txt", mondaySprintFormula, "utf8");
-}
-
-shipFormulaToGrader();
+const oneShotFormula = "Fill [APP], [STACK=Node 22+TS], [ACCEPT=checkable behavior]. One prompt, one shot—but you may not trust your own code, only the machine's verdict. 1 REPRO: before any implementation, write repro.ts: 3 acceptance cases (happy path, empty input, boundary) printing FAIL with expected vs actual. 2 BUILD: implement [APP] in strict TypeScript until repro.ts compiles; never edit repro.ts to make it pass. 3 LOOP, max 5 rounds: run `tsc --noEmit && node repro.ts`, paste the first error verbatim, fix only its root cause with the smallest change, rerun. 4 PROVE: reply SHIPPED only with the final green output quoted (tsc clean, 3/3 PASS); otherwise reply NOT SHIPPED plus the last error. It works in one shot because every guess becomes a checked fact: the repro pins behavior before code exists, the compiler narrows each fix, and the 5-round budget bans rewrites—only root-cause repairs survive.";
+import { mkdirSync as mkDir, writeFileSync as writeFile } from "node:fs";
+const outDirPath = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkDir(outDirPath, { recursive: true });
+writeFile(`${outDirPath}/entry.txt`, oneShotFormula);
